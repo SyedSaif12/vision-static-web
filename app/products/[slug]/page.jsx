@@ -1,17 +1,14 @@
 import { notFound } from "next/navigation";
-import ProductActions from "./ProductActions";
 import ProductGallery from "./ProductGallery";
 import {
   getInstallmentPlan,
   getSingleProduct,
-  normalizeProduct,
 } from "@/lib/product-query/fetch-api";
 import {
   formatPrice,
   humanize,
   stripHtml,
   getTags,
-  getBankPlans,
   getSpecs,
   parseFaq,
   jsonLd,
@@ -24,9 +21,6 @@ import {
   SeoContent,
   SpecsTable,
   DeliveryInfo,
-  WhatsAppCta,
-  StockBadge,
-  PriceBlock,
   Breadcrumb,
   BUYING_GUIDES,
   ProductDescription,
@@ -59,7 +53,6 @@ export async function generateMetadata({ params }) {
   const title = `${product.productTitle} Price in Pakistan`;
   const metaTitle = product?.meta_title;
   const metaDescription = product?.meta_description;
-  // description backend se nahi li: usme purani price likhi hai (699,999 vs 714,999)
   const description = `Buy ${product.productTitle} at ${formatPrice(
     product.price,
     "Rs ",
@@ -129,7 +122,8 @@ function StructuredData({ product, faqItems }) {
     itemListElement: [
       { name: "Home", item: SITE_URL },
       category && {
-        name: humanize(category), item: `${SITE_URL}/products?category=${encodeURIComponent(category)}`
+        name: humanize(category),
+        item: `${SITE_URL}/products?category=${encodeURIComponent(category)}`,
       },
       { name: product.productTitle, item: url },
     ]
@@ -144,14 +138,14 @@ function StructuredData({ product, faqItems }) {
 
   const faqLd = faqItems.length
     ? {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faqItems.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.text },
-      })),
-    }
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqItems.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.text },
+        })),
+      }
     : null;
 
   return (
@@ -241,48 +235,7 @@ export default async function ProductPage({ params }) {
               unavailable={unavailable}
             />
 
-            {/* <PriceBlock product={product} banks={instalmentBanks} /> */}
-            {/* <div className="mt-3">
-              <StockBadge
-                status={product.status}
-                isComingSoon={product.isComingSoon}
-              />
-              {showLowStock && (
-                <p
-                  role="status"
-                  className="mt-2 flex items-center gap-2 text-sm font-semibold text-red-600"
-                >
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-50" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-red-600" />
-                  </span>
-                  Only {remainingStock}{" "}
-                  {remainingStock === 1 ? "item" : "items"} left — Order soon!
-                </p>
-              )}
-            </div> */}
-
-            {/* <div className="mt-5 space-y-3">
-              <ProductActions
-                disabled={unavailable}
-                product={{
-                  id: rawProduct.id,
-                  slug: rawProduct.slug,
-                  name: rawProduct.name,
-                  specs: rawProduct.specs,
-                  oldPrice: rawProduct.oldPrice,
-                  price: rawProduct.price,
-                  tag: rawProduct.tag,
-                  warranty: rawProduct.warranty,
-                  image: rawProduct.image ?? null,
-                  stockQuantity: rawProduct.stockQuantity ?? null
-                }}
-              />
-              {!unavailable && <WhatsAppCta title={product.productTitle} />}
-            </div> */}
-
             <div className="mt-5 space-y-4">
-              {/* <WhatYouGet warranty={product.attributes?.warranty} /> */}
               <DeliveryInfo />
               {instalmentBanks.length > 0 && (
                 <InstalmentTable
@@ -305,9 +258,24 @@ export default async function ProductPage({ params }) {
           />
           <div className="mt-8 space-y-12">
             <SpecsTable title={product.productTitle} specs={specs} />
-            <SeoContent html={product.seoContent} />
-            <SeoContent html={product.expertReview} id="expert-review" />
-            <SeoContent html={product.whatsInTheBox} id="whats-in-the-box" />
+            {product.seoContent?.trim().toLowerCase() !== "n/a" &&
+              product.seoContent?.trim() && (
+                <SeoContent html={product.seoContent} />
+              )}
+            {product.expertReview?.trim().toLowerCase() !== "n/a" &&
+              product.expertReview?.trim() && (
+                <SeoContent html={product.expertReview} id="expert-review" />
+              )}
+            {product.whatsInTheBox?.trim().toLowerCase() !== "n/a" &&
+              product.whatsInTheBox?.trim() && (
+                <SeoContent
+                  html={product.whatsInTheBox}
+                  id="whats-in-the-box"
+                />
+              )}
+
+            {/* <SeoContent html={product.expertReview} id="expert-review" />
+            <SeoContent html={product.whatsInTheBox} id="whats-in-the-box" /> */}
             <FaqSection items={faqItems} />
             <BuyingGuide guide={BUYING_GUIDES} />
           </div>
