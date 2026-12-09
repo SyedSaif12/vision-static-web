@@ -33,7 +33,9 @@ const StatusAction = ({
   const { colors } = state;
 
   function handleSimilarProduct(productPayload) {
-    router.push(`/products?category=${productPayload.category}&subCategory=${productPayload.brand}`)
+    router.push(
+      `/products?category=${encodeURIComponent(productPayload.category)}&subCategory=${encodeURIComponent(productPayload.brand)}`,
+    )
   }
 
   return (

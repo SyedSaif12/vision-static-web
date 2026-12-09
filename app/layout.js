@@ -6,7 +6,6 @@ import Navbar from "@/components/v2/navbar/Navbar";
 
 const poppins = Source_Sans_3({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
   fallback: ["Arial", "sans-serif", "Amiri", "monospace", "Noto Naskh Arabic"],
 });
 

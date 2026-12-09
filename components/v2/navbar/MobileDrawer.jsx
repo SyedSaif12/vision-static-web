@@ -5,13 +5,13 @@ import Link from "next/link";
 import {
   X,
   ChevronDown,
-  Tag,
   BriefcaseBusiness,
   MapPin,
   MessageCircle,
   LogOut,
   LoaderCircle,
 } from "lucide-react";
+import { BaseImage } from "@/components";
 import { getCategoryHref, getSubCategoryHref } from "@/lib/utils";
 import { supportLinks, dealsLink, whyLinks } from "./nav-config";
 
@@ -69,10 +69,15 @@ export default function MobileDrawer({
           <Link
             href="/"
             onClick={onClose}
-            className="flex items-center gap-1 text-xl font-extrabold"
+            className="flex h-14 w-14 items-center"
           >
-            WEGOT
-            <Tag size={24} strokeWidth={3} className="fill-gold text-gold" />
+            <BaseImage
+              src={"/images/logo-wegot.png"}
+              alt={"wegot logo png"}
+              fit="contain"
+              className="h-full w-full"
+              sizes="56px"
+            />
           </Link>
           <button
             onClick={onClose}

@@ -182,7 +182,9 @@ export default async function ProductPage({ params }) {
   const hasSpecs = specs.length > 0;
   const hasOverview = !!stripHtml(product.seoContent);
   const hasExpertReview = !!stripHtml(product?.expertReview);
-  const hasWhatsInTheBox = !!stripHtml(product?.hasWhatsInTheBox);
+  const hasWhatsInTheBox =
+    !!stripHtml(product?.whatsInTheBox) &&
+    product.whatsInTheBox.trim().toLowerCase() !== "n/a";
   const hasFaqs = faqItems.length > 0;
   const unavailable = product.status === "out_stock" || product.isComingSoon;
   const remainingStock =
@@ -260,19 +262,27 @@ export default async function ProductPage({ params }) {
             <SpecsTable title={product.productTitle} specs={specs} />
             {product.seoContent?.trim().toLowerCase() !== "n/a" &&
               product.seoContent?.trim() && (
-                <SeoContent html={product.seoContent} />
+                <SeoContent
+                  html={product.seoContent}
+                  id="overview"
+                  title="Overview"
+                />
               )}
             {product.expertReview?.trim().toLowerCase() !== "n/a" &&
               product.expertReview?.trim() && (
-                <SeoContent html={product.expertReview} id="expert-review" />
-              )}
-            {product.whatsInTheBox?.trim().toLowerCase() !== "n/a" &&
-              product.whatsInTheBox?.trim() && (
                 <SeoContent
-                  html={product.whatsInTheBox}
-                  id="whats-in-the-box"
+                  html={product.expertReview}
+                  id="expert-review"
+                  title="Expert Review"
                 />
               )}
+            {hasWhatsInTheBox && (
+              <SeoContent
+                html={product.whatsInTheBox}
+                id="whats-in-the-box"
+                title="What's in the box"
+              />
+            )}
 
             {/* <SeoContent html={product.expertReview} id="expert-review" />
             <SeoContent html={product.whatsInTheBox} id="whats-in-the-box" /> */}

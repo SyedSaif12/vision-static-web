@@ -309,7 +309,7 @@ export function getProductStatusConfig(statusInput, options = {}) {
     hasSpecs: Array.isArray(specs) && specs.length > 0,
     hasOverview: Boolean(stripHtml(product?.seoContent)),
     hasExpertReview: Boolean(stripHtml(product?.expertReview)),
-    hasWhatsInTheBox: Boolean(stripHtml(product?.hasWhatsInTheBox)),
+    hasWhatsInTheBox: Boolean(stripHtml(product?.whatsInTheBox)),
     hasFaqs: Array.isArray(faqItems) && faqItems.length > 0,
   };
 
@@ -744,12 +744,21 @@ export function SpecsTable({ title, specs }) {
   );
 }
 
-export function SeoContent({ html, id = "overview" }) {
+export function SeoContent({ html, id = "overview", title }) {
   if (!html) return null;
   // Backend trusted hai. Agar CMS se editors likhte hain to yahan sanitize-html laga lena.
   const cleaned = html.replace(/\$class_name_str/g, "");
   return (
-    <section id={id} aria-label="Product overview" className="scroll-mt-16">
+    <section
+      id={id}
+      aria-label={title || "Product overview"}
+      className="scroll-mt-16"
+    >
+      {title && (
+        <h2 className="mb-4 font-heading text-xl font-bold text-ink">
+          {title}
+        </h2>
+      )}
       <div
         className="prose prose-sm max-w-none rounded-2xl border border-light-100 bg-white p-5 prose-headings:font-heading prose-headings:text-ink prose-a:text-primary prose-strong:text-ink sm:p-7"
         dangerouslySetInnerHTML={{ __html: cleaned }}
