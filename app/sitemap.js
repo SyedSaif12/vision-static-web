@@ -1,6 +1,7 @@
 // export const dynamic = "force-dynamic";
 export const revalidate = 72000;
 import { allApiFetched } from "@/lib/api";
+import { indexingAllowed } from "@/lib/indexing";
 
 const normalizeSitemapUrl = (item) => ({
   ...item,
@@ -24,6 +25,9 @@ const STATIC_ROUTES = [
 ];
 
 export default async function sitemap() {
+  // No pages are listed while indexing is off.
+  if (!indexingAllowed()) return [];
+
   const public_url = (
     process.env.NEXT_PUBLIC_URL || "https://example.com"
   ).replace(/\/+$/, "");

@@ -1,6 +1,14 @@
-export const dynamic = "force-static";
+import { indexingAllowed, isProduction } from "@/lib/indexing";
+
+// Read the settings on every request, so the file follows the server settings.
+export const dynamic = "force-dynamic";
 
 export default function robots() {
+  // Outside production nothing may be crawled.
+  if (!isProduction()) {
+    return { rules: [{ userAgent: "*", disallow: "/" }] };
+  }
+
   const publicUrl = (
     process.env.NEXT_PUBLIC_URL || "http://localhost:3000"
   ).replace(/\/+$/, "");
@@ -23,6 +31,7 @@ export default function robots() {
         ],
       },
     ],
-    sitemap: `${publicUrl}/sitemap.xml`,
+    // While indexing is off, crawling stays open so search engines can see "noindex".
+    ...(indexingAllowed() && { sitemap: `${publicUrl}/sitemap.xml` }),
   };
 }
