@@ -13,7 +13,7 @@ import { ProductGrid } from "./product-grid";
 import { SortSelect } from "./sort-select";
 
 export async function Results({ query }) {
-  const result = await getProducts(query);
+  const result = await getProducts(query, true);
   const sorting = selectedSortOptions(query)
 
   // ?page=99 jaisa out-of-range URL -> aakhri valid page par bhej do

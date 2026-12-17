@@ -30,7 +30,7 @@ export async function PillsBar({ query }) {
   const currentSubCategory = { ...query };
   delete currentSubCategory.name;
 
-  const { chips: allChips, products } = await getProducts(currentSubCategory);
+  const { chips: allChips, products } = await getProducts(currentSubCategory, true);
   let chips = allChips;
 
   if (activeTag) {

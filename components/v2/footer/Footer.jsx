@@ -28,7 +28,7 @@ const linkGroups = [
     title: "Support & Services",
     links: [
       { label: "Contact us", href: "/support-services/contact-us" },
-      { label: "Repair services", href: "/repair" },
+      // { label: "Repair services", href: "/repair" }, // page does not exist yet
       { label: "Warranty claim", href: "/support-services/warranty-claim" },
       { label: "Visit Store", href: "/why-us/why-wegot#store" },
       { label: "Order procedure", href: "/why-us/order-procedure" },
@@ -50,7 +50,7 @@ const bottomLinks = [
   { label: "Privacy", href: "/why-us/privacy-policy" },
   { label: "Return policy", href: "/why-us/return-policy" },
   { label: "Order procedure", href: "/why-us/order-procedure" },
-  { label: "Terms", href: "/terms" },
+  // { label: "Terms", href: "/terms" }, // page does not exist yet
 ];
 
 const Footer = () => {

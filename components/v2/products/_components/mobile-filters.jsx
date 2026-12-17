@@ -15,7 +15,7 @@ function activeCount(q) {
 
 export async function MobileFilters({ query }) {
     // Results wali same fetch hai, Next ek hi request chalata hai (memoized)
-    const { total } = await getProducts(query);
+    const { total } = await getProducts(query, true);
 
     const noun =
         total === 1
